@@ -31,3 +31,12 @@ Needs Java 21.
 ./gradlew runGameTest           # server tests
 ./gradlew runClientGameTest     # client tests, with tooltip screenshots
 ```
+
+## Releasing
+
+Set `version` in `gradle.properties`, commit, then push a matching tag. GitHub Actions builds, tests and publishes it.
+
+```
+git tag v1.0.0+1.21.11
+git push origin v1.0.0+1.21.11
+```
