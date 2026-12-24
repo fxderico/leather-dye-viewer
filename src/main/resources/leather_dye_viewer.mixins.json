@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "io.github.fxderico.leatherdyeviewer.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"CauldronInteractionMixin",
+		"DyedItemColorMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

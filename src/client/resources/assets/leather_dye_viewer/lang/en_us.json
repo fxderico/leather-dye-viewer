@@ -1,0 +1,8 @@
+{
+	"tooltip.leather_dye_viewer.recorded": "Dyes used:",
+	"tooltip.leather_dye_viewer.calculated": "One way to make this color:",
+	"tooltip.leather_dye_viewer.closest": "No exact recipe found, closest is %s:",
+	"tooltip.leather_dye_viewer.calculating": "Working out the dyes...",
+	"tooltip.leather_dye_viewer.started_as": "Was already %s",
+	"tooltip.leather_dye_viewer.then_added": "Then dyed with:"
+}

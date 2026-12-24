@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "leather_dye_viewer",
+	"version": "${version}",
+	"name": "Leather Dye Viewer",
+	"description": "Shows which dyes make up the color of dyed leather armor, right in the tooltip.",
+	"authors": ["fxderico"],
+	"contact": {
+		"sources": "https://github.com/fxderico/leather-dye-viewer"
+	},
+	"environment": "*",
+	"entrypoints": {
+		"client": ["io.github.fxderico.leatherdyeviewer.client.LeatherDyeViewerClient"]
+	},
+	"mixins": ["leather_dye_viewer.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
