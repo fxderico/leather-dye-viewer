@@ -1,6 +1,8 @@
 name: Release
 
+# Run it by hand to release the version in gradle.properties, or push a matching tag.
 on:
+  workflow_dispatch:
   push:
     tags: ["v*"]
 
@@ -19,10 +21,10 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Check that the tag matches the mod version
+      - name: Work out the version
         run: |
           version="$(sed -n 's/^version=//p' gradle.properties)"
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::Tag is $GITHUB_REF_NAME but gradle.properties says $version"
             exit 1
           fi
@@ -35,9 +37,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
+          gh release create "v$VERSION" \
             "build/libs/leather-dye-viewer-$VERSION.jar" \
-            --verify-tag \
+            --target "$GITHUB_SHA" \
             --title "Leather Dye Viewer $VERSION" \
             --notes "Fabric mod for Minecraft 1.21.11. Put the jar in your mods folder together with [Fabric API](https://modrinth.com/mod/fabric-api)." \
             --generate-notes

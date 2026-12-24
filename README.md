@@ -34,9 +34,4 @@ Needs Java 21.
 
 ## Releasing
 
-Set `version` in `gradle.properties`, commit, then push a matching tag. GitHub Actions builds, tests and publishes it.
-
-```
-git tag v1.0.0+1.21.11
-git push origin v1.0.0+1.21.11
-```
+Set `version` in `gradle.properties` and push it to `main`. Then on GitHub, open **Actions > Release > Run workflow**. It builds, tests, tags and publishes the jar. Pushing a `v<version>` tag does the same.
